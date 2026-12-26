@@ -28,7 +28,7 @@ Your phone must be on the same Wi-Fi. To use another port, run `PORT=8080 npm st
 
 ## Add your own words
 
-Edit `public/words.fa.json` (782 phrases) or `public/words.en.json` (264 phrases), then refresh the page. You can add to a category or create a new one. Players choose which categories to use when they set up a game; empty ones stay hidden, and any marked `"adult": true` start switched off. Keep phrases to three words or fewer, with no repeats; `npm test` checks both.
+Edit `public/words.fa.json` (903 phrases) or `public/words.en.json` (264 phrases), then refresh the page. You can add to a category or create a new one. Players choose which categories to use when they set up a game; empty ones stay hidden, and any marked `"adult": true` start switched off. Keep phrases to three words or fewer, with no repeats; `npm test` checks both.
 
 ## Find your way around
 

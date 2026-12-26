@@ -155,6 +155,7 @@ for (const lang of ['en', 'fa']) {
   test(`words.${lang}.json: unique phrases, three words at most`, () => {
     const { categories } = JSON.parse(readFileSync(new URL(`../public/words.${lang}.json`, import.meta.url)));
     const words = categories.flatMap((c) => c.words);
+    const adult = new Set(categories.filter((c) => c.adult).flatMap((c) => c.words)); // may be longer
     const least = { en: 200, fa: 764 }[lang];
     assert.ok(words.length >= least, `only ${words.length}`);
     const seen = new Set();
@@ -163,7 +164,7 @@ for (const lang of ['en', 'fa']) {
       const key = w.toLowerCase().replace(/[\s\u200c]/g, '');
       assert.ok(!seen.has(key), `duplicate: ${w}`);
       seen.add(key);
-      assert.ok(w.split(' ').length <= 3, `too long: ${w}`);
+      if (!adult.has(w)) assert.ok(w.split(' ').length <= 3, `too long: ${w}`);
       // Arabic yeh and kaf look almost right but are the wrong letters in Persian.
       if (lang === 'fa') assert.match(w, /^(?!.*[يك])[\u0600-\u06ff\u200c ]+$/);
     }
