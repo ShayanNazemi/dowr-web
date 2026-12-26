@@ -231,7 +231,7 @@ function startGame() {
   $('clocks').replaceChildren(...clockEls);
   for (const id of ['game', 'break', 'over']) tables[id].turned = 0;
 
-  play();
+  showBreak();
 }
 
 function seatDots() {
@@ -254,7 +254,7 @@ function fit(el, max = 60) {
   }
 }
 
-/** Play has stopped: the round ended, or a team ran out of time. */
+/** The clocks are stopped: before the start, after a round, or after a team is out. */
 function showBreak() {
   running = false;
   const { reason, from, team: outTeam } = game.stop;
@@ -268,13 +268,16 @@ function showBreak() {
     $('banner').style.setProperty('--out', lost.hex);
     $('banner-title').textContent = t.teamOut(lost.name);
     $('banner-text').textContent = t.timeUp(...lost.players);
+  } else if (reason === 'start') {
+    $('banner-title').textContent = t.goesFirst(team.name);
+    $('banner-text').textContent = t.eachHas(clock(game.teamMs));
   } else {
     $('banner-title').textContent = t.roundOver(game.round - 1);
     $('banner-text').textContent = t.wordGone;
   }
 
   $('break').style.setProperty('--team', team.hex);
-  $('pass-label').textContent = isOut ? t.passTo : t.staysWith;
+  $('pass-label').textContent = reason === 'round' ? t.staysWith : t.passTo;
   $('pass-name').textContent = holder;
   $('pass-team').textContent = t.team(team.name);
   $('pass-roles').textContent = t.roles(holder, game.playerAt(game.partnerSeat(seat)));

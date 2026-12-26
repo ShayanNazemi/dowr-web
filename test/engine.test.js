@@ -40,6 +40,7 @@ test('partners face each other and the phone visits every seat in order', () => 
 
 test("a correct answer starts the next team's word and clock at once", () => {
   const g = make();
+  assert.equal(g.stop.reason, 'start');
   run(g, 5000);
   assert.equal(g.teams[0].left, 60_000, 'nothing runs before the start');
   g.begin();

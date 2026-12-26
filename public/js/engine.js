@@ -44,7 +44,8 @@ export class Game {
     this.wordAge = 0;
     this.eliminated = []; // team indexes, first out first
     this.phase = 'break';
-    this.stop = null; // why play stopped: { reason: 'round' | 'out', from, team }
+    // Why play is stopped. reason: 'start' | 'round' | 'out' (then team is who lost).
+    this.stop = { reason: 'start', from: 0 };
   }
 
   get seatCount() {
