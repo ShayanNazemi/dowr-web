@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#170e19">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Nimeshab</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/readex-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main>
+    <section id="menu" class="screen">
+      <div class="segments languages" id="languages" role="group" aria-label="Language" data-label="language">
+        <button data-lang="en" lang="en">English</button>
+        <button data-lang="fa" lang="fa">فارسی</button>
+      </div>
+      <div class="fill">
+        <div class="table" id="menu-table">
+          <div class="disc">
+            <h1 data-t="title">Nimeshab</h1>
+            <p class="subtitle" data-t="subtitle">نیمه‌شب</p>
+          </div>
+        </div>
+        <p class="tagline" data-t="tagline">Get your partner to say it before your clock runs out.</p>
+      </div>
+      <footer><button class="btn primary" id="to-setup" data-t="start">Start</button></footer>
+    </section>
+
+    <section id="setup" class="screen" hidden>
+      <header class="bar">
+        <button class="round-btn" id="setup-back" aria-label="Back to menu" data-label="backToMenu"><svg><use href="#i-back"/></svg></button>
+        <h2 data-t="newGame">New game</h2>
+      </header>
+      <div class="scroll">
+        <div class="panel">
+          <h3 id="players-label" data-t="players">Players</h3>
+          <div class="segments" id="player-count" role="group" aria-labelledby="players-label"></div>
+        </div>
+        <div class="panel">
+          <h3 data-t="teamColors">Team colors</h3>
+          <div class="team-chips" id="team-chips" role="group" aria-label="Team to color" data-label="teamToColor"></div>
+          <div class="palette" id="palette" role="group" aria-label="Color" data-label="color"></div>
+        </div>
+        <div class="panel">
+          <div class="stepper" data-setting="teamSec" data-step="30" data-min="60" data-max="600">
+            <h3 data-t="teamTime">Time per team</h3>
+            <button class="round-btn" data-dir="-1" aria-label="Less time per team" data-label="lessTime"><svg><use href="#i-minus"/></svg></button>
+            <output></output>
+            <button class="round-btn" data-dir="1" aria-label="More time per team" data-label="moreTime"><svg><use href="#i-plus"/></svg></button>
+          </div>
+          <div class="stepper" data-setting="roundSec" data-step="15" data-min="30" data-max="300">
+            <h3 data-t="roundLength">Round length</h3>
+            <button class="round-btn" data-dir="-1" aria-label="Shorter rounds" data-label="shorterRounds"><svg><use href="#i-minus"/></svg></button>
+            <output></output>
+            <button class="round-btn" data-dir="1" aria-label="Longer rounds" data-label="longerRounds"><svg><use href="#i-plus"/></svg></button>
+          </div>
+          <p class="note" id="total"></p>
+        </div>
+      </div>
+      <footer><button class="btn primary" id="to-seats" data-t="chooseSeats">Choose seats</button></footer>
+    </section>
+
+    <section id="seats" class="screen" hidden>
+      <header class="bar">
+        <button class="round-btn" id="seats-back" aria-label="Back to game settings" data-label="backToSettings"><svg><use href="#i-back"/></svg></button>
+        <h2 data-t="whoSits">Who sits where?</h2>
+      </header>
+      <div class="fill">
+        <div class="table" id="seats-table">
+          <form class="disc" id="name-form" autocomplete="off">
+            <label for="name" id="name-label"></label>
+            <input id="name" type="text" maxlength="12" enterkeyhint="next" autocapitalize="words" autocorrect="off" spellcheck="false">
+            <button class="btn small" id="next-seat" data-t="nextSeat">Next seat</button>
+          </form>
+        </div>
+        <p class="note" data-t="seatsNote">Tap a seat to name it. Partners sit face to face, and the phone travels clockwise.</p>
+      </div>
+      <footer><button class="btn primary" id="start-game" data-t="startGame">Start game</button></footer>
+    </section>
+
+    <section id="game" class="screen" hidden>
+      <div class="flash" id="flash"></div>
+      <div class="clocks" id="clocks"></div>
+      <button class="stage" id="stage">
+        <span class="who"><b id="turn" role="status"></b><span id="guesser"></span></span>
+        <span class="table" id="game-table">
+          <span class="disc">
+            <span class="category" id="category"></span>
+            <span class="phrase" id="phrase" dir="auto"></span>
+            <span class="hint" data-t="tapHint">Tap when they say it</span>
+          </span>
+        </span>
+        <span class="round-label" id="round-label"></span>
+      </button>
+      <footer class="controls">
+        <button class="btn new-word" id="new-word"><i></i><span></span></button>
+        <button class="round-btn big" id="pause" aria-label="Pause" data-label="pause"><svg><use href="#i-pause"/></svg></button>
+      </footer>
+    </section>
+
+    <section id="break" class="screen flood" hidden>
+      <div class="banner" id="banner" role="status">
+        <strong id="banner-title"></strong>
+        <span id="banner-text"></span>
+      </div>
+      <div class="fill">
+        <div class="table" id="break-table">
+          <div class="disc">
+            <p class="pass" id="pass-label"></p>
+            <p class="phrase" id="pass-name" dir="auto"></p>
+            <p class="hint" id="pass-team"></p>
+          </div>
+        </div>
+        <p class="tagline" id="pass-roles"></p>
+      </div>
+      <footer><button class="btn dark" id="continue"></button></footer>
+    </section>
+
+    <section id="over" class="screen flood" hidden>
+      <div class="fill">
+        <div class="table" id="over-table">
+          <div class="disc">
+            <p class="pass" data-t="winners">Winners</p>
+            <p class="phrase" id="win-team"></p>
+            <p class="hint" id="win-names" dir="auto"></p>
+          </div>
+        </div>
+        <ol class="standings" id="standings"></ol>
+      </div>
+      <footer>
+        <button class="btn dark" id="again" data-t="playAgain">Play again</button>
+        <button class="btn ghost" id="over-menu" data-t="mainMenu">Main menu</button>
+      </footer>
+    </section>
+  </main>
+
+  <dialog id="pause-menu" aria-labelledby="pause-title">
+    <h2 id="pause-title" data-t="paused">Paused</h2>
+    <p class="note" data-t="pausedNote">All clocks are stopped.</p>
+    <button class="btn primary" id="resume" data-t="resume">Resume</button>
+    <button class="btn" id="sound" aria-pressed="true"></button>
+    <button class="btn" id="restart"></button>
+    <button class="btn" id="quit"></button>
+  </dialog>
+
+  <svg hidden>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
+  </svg>
+
+  <script src="vendor/NoSleep.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

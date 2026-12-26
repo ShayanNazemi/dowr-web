@@ -1,0 +1,70 @@
+{
+  "categories": [
+    { "name": "Technology", "words": [
+      "Cloud storage", "Password reset", "Artificial intelligence", "Dark mode", "Software update", "Search engine",
+      "Computer virus", "Autocorrect", "Bluetooth", "Pop-up ad", "Screenshot", "Open source",
+      "Firewall", "Cookies", "Group chat", "Video call", "Hacker", "Cryptocurrency",
+      "QR code", "Airplane mode", "Spam folder", "Hashtag", "Low battery", "Two-factor login"
+    ] },
+    { "name": "Pop Culture", "words": [
+      "Red carpet", "Plot twist", "Movie trailer", "Reality show", "Boy band", "Superhero landing",
+      "Binge-watching", "Stand-up comedy", "Talent show", "Celebrity gossip", "Love triangle", "Music festival",
+      "Zombie apocalypse", "Time travel", "Secret agent", "Evil twin", "Karaoke night", "Paparazzi",
+      "Box office", "Fan fiction", "Viral dance", "Opening credits", "Spoiler alert", "Award speech"
+    ] },
+    { "name": "Science", "words": [
+      "Black hole", "Gravity", "Photosynthesis", "Northern lights", "Periodic table", "Big Bang",
+      "Food chain", "Solar eclipse", "DNA", "Tectonic plates", "Placebo effect", "Speed of light",
+      "Magnetic field", "Evolution", "Hibernation", "Static electricity", "Ozone layer", "Shooting star",
+      "Immune system", "Dry ice", "Quicksand", "Boiling point", "Test tube", "Butterfly effect"
+    ] },
+    { "name": "History", "words": [
+      "Silk Road", "Trojan Horse", "Persian Empire", "Cold War", "Berlin Wall", "Industrial Revolution",
+      "Moon landing", "Gladiator", "Ice Age", "Printing press", "Cyrus the Great", "Cleopatra",
+      "Hieroglyphics", "Persepolis", "Gold rush", "Samurai", "Black Death", "Renaissance",
+      "Titanic", "Genghis Khan", "Stone Age", "French Revolution", "Pirate ship", "Marco Polo"
+    ] },
+    { "name": "Culinary", "words": [
+      "Burnt toast", "Tahdig", "Secret ingredient", "Food poisoning", "Ghormeh sabzi", "Soup spoon",
+      "Deep fryer", "Saffron", "Sourdough", "Medium rare", "Street food", "Midnight snack",
+      "Pressure cooker", "Whipped cream", "Pomegranate", "Brain freeze", "Food critic", "Pickled garlic",
+      "All-you-can-eat", "Leftovers", "Chopsticks", "Hot sauce", "Wedding cake", "Rolling pin"
+    ] },
+    { "name": "Devices", "words": [
+      "Vacuum cleaner", "Hair dryer", "Remote control", "Smoke detector", "Microwave", "Air conditioner",
+      "Alarm clock", "Metal detector", "Electric toothbrush", "Sewing machine", "Noise-cancelling headphones", "Power bank",
+      "Washing machine", "Smart watch", "Selfie stick", "Walkie-talkie", "Lie detector", "Vending machine",
+      "Coffee machine", "Typewriter", "Baby monitor", "Drone", "Extension cord", "Polaroid camera"
+    ] },
+    { "name": "Cars", "words": [
+      "Flat tire", "Parallel parking", "Traffic jam", "Back-seat driver", "Seat belt", "Speeding ticket",
+      "Blind spot", "Jumper cables", "Sunroof", "Rear-view mirror", "Hitchhiker", "Car wash",
+      "Road trip", "Electric car", "Driving test", "Spare tire", "Cruise control", "Handbrake",
+      "Horn", "Pit stop", "Tow truck", "Roundabout", "Convertible", "Check engine light"
+    ] },
+    { "name": "Just Silly", "words": [
+      "Awkward silence", "Bad haircut", "Snoring", "Belly dance", "Missing sock", "Mother-in-law",
+      "Fake laugh", "Wedding uncle", "Sneeze attack", "Dad joke", "Toilet paper", "Monkey business",
+      "Accidental like", "Evil laugh", "Wet handshake", "Nose hair", "Plastic slippers", "Angry goose",
+      "Sleepwalking", "Air guitar", "Unibrow", "Bathroom singer", "Cat video", "Banana peel"
+    ] },
+    { "name": "Idioms", "words": [
+      "Break the ice", "Spill the beans", "Cold feet", "Piece of cake", "Couch potato", "Wild goose chase",
+      "Crocodile tears", "Black sheep", "Red tape", "Cold shoulder", "Bite the bullet", "Cut corners",
+      "White lie", "Night owl", "Jump the gun", "Cry wolf", "Devil's advocate", "Last straw",
+      "Sitting duck", "Green thumb", "Under the weather", "Let off steam", "Face the music", "Hit the sack"
+    ] },
+    { "name": "Adverbs", "words": [
+      "Suddenly", "Secretly", "Accidentally", "Reluctantly", "Barely", "Dramatically",
+      "Suspiciously", "Politely", "Clumsily", "Eventually", "Upside down", "Fashionably late",
+      "Half-heartedly", "Blindly", "Literally", "Back to back", "On purpose", "Patiently",
+      "Overnight", "Awkwardly", "By heart", "In slow motion", "Quietly", "Exactly"
+    ] },
+    { "name": "Expressions", "words": [
+      "Long story short", "No offense", "Easy peasy", "Mind your business", "Big deal", "Knock on wood",
+      "Fingers crossed", "What a shame", "Finders keepers", "Bless you", "Oh my goodness", "Keep the change",
+      "Good luck", "Hold my drink", "Same old story", "Told you so", "Nice try", "Pinky promise",
+      "Never mind", "Small world", "Not my problem", "Sweet dreams", "Deal with it", "After you"
+    ] }
+  ]
+}
