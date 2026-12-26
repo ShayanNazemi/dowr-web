@@ -336,6 +336,11 @@ function showBreak() {
   $('pass-roles').textContent = t.roles(holder, game.playerAt(game.partnerSeat(seat)));
   $('continue').textContent = isOut ? t.continue : t.startRound(game.round);
 
+  // The same row of clocks as in the game. At the start they are all still full.
+  $('break').prepend($('clocks'));
+  $('clocks').hidden = reason === 'start';
+  renderClocks();
+
   show('break');
   fit($('pass-name'), 56);
   tables.break.setSeats(seatDots());
@@ -374,6 +379,8 @@ function play() {
   game.begin();
   sound.restart();
   keepAwake(true); // every time, because switching apps stops it
+  $('game').prepend($('clocks'));
+  $('clocks').hidden = false;
   show('game');
   tables.game.setSeats(seatDots());
   showTurn(false);

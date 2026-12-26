@@ -243,6 +243,14 @@ footer { display: flex; flex-direction: column; gap: 10px; }
 .flood .seat.partner { --rim: var(--night); }
 .flood .pass { font-size: 16px; color: var(--ivory); }
 .flood .tagline { font-weight: 500; }
+/* The clocks are stopped here, and the marked one is the team that plays next. */
+.flood .clock { background: var(--night); color: var(--ivory); }
+.flood .clock.active { background: var(--ivory); color: var(--night); }
+.flood .clock.active i::before { background: var(--team); }
+.flood .clock.low b { animation: none; }
+.flood .clock.out { opacity: .55; }
+/* With the clocks on top, the circle takes the height that is left. */
+#clocks:not([hidden]) ~ .fill .table { --size: min(100vw - 40px, max(34dvh, 100dvh - 392px), 440px); }
 .banner { border-radius: var(--radius); padding: 16px 20px; background: var(--night); color: var(--ivory); display: flex; flex-direction: column; gap: 2px; text-align: center; }
 .banner strong { font-size: 22px; font-weight: 600; line-height: 1.25; }
 .banner span { font-size: 15px; }
@@ -301,6 +309,13 @@ dialog .btn { max-width: 360px; }
   .table { --size: min(100vw - 40px, 46dvh); }
   .btn, .round-btn.big { min-height: 52px; }
   #over .table { --size: 34dvh; }
+  #clocks:not([hidden]) ~ .fill .table { --size: min(100vw - 40px, max(34dvh, 100dvh - 356px)); }
+}
+
+/* A phone on its side has no room for the clocks on the break page. */
+@media (max-height: 480px) {
+  #break .clocks { display: none; }
+  #clocks:not([hidden]) ~ .fill .table { --size: 46dvh; }
 }
 
 @media (prefers-reduced-motion: reduce) {

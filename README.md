@@ -17,7 +17,7 @@ Inspired by the much-loved Iranian game Dowr ([dowr.ir](https://dowr.ir)). This 
 
 A random team starts each game.
 
-The game also stops for a break at the end of each round, and the ticking speeds up as the break gets closer. You choose the time per team, the round length and the team colors, and you can shuffle the names to draw random teams.
+The game also stops for a break at the end of each round and shows how much time every team has left. The ticking speeds up as the break gets closer. You choose the time per team, the round length and the team colors, and you can shuffle the names to draw random teams.
 
 ## Run it on your computer
 
