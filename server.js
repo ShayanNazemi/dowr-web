@@ -13,7 +13,7 @@ const TYPES = {
   '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
-  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
   '.txt': 'text/plain; charset=utf-8',
   '.woff2': 'font/woff2',
 };
@@ -103,7 +103,7 @@ function phoneUrls() {
 // No host given: listens on IPv4 and IPv6.
 server.listen(PORT, () => {
   const { urls, shaky } = phoneUrls();
-  console.log('\n  Nimeshab is running\n');
+  console.log('\n  Ye Dowr-e Dige! is running\n');
   console.log(`  On this laptop   http://localhost:${PORT}`);
   for (const url of urls) console.log(`  On your phone    ${url}`);
   if (!urls.length) {

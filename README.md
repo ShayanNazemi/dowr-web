@@ -1,6 +1,6 @@
-# Nimeshab
+# یه دور دیگه! (Ye Dowr-e Dige!)
 
-A pass-the-phone word game, in English and Farsi, for 4, 6, 8 or 10 players around a table.
+Called "One more round!" in English. A pass-the-phone word game, in English and Farsi, for 4, 6, 8 or 10 players around a table.
 
     npm start        # then scan the QR code with your phone
     npm test         # rules and word list checks

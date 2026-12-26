@@ -22,7 +22,7 @@ const clock = (ms) => {
 /* ---------- Settings, remembered between visits ---------- */
 
 const settings = {
-  lang: navigator.language.startsWith('fa') ? 'fa' : 'en',
+  lang: 'fa',
   players: 4,
   teamSec: 180,
   roundSec: 90,
@@ -30,13 +30,13 @@ const settings = {
   names: Array(MAX_TEAMS).fill(null).map(() => ['', '']), // [team][partner]
 };
 try {
-  Object.assign(settings, JSON.parse(localStorage.getItem('nimeshab.settings')));
+  Object.assign(settings, JSON.parse(localStorage.getItem('yedowr.settings')));
 } catch {
   // Nothing saved, or storage is blocked: keep the defaults.
 }
 const save = () => {
   try {
-    localStorage.setItem('nimeshab.settings', JSON.stringify(settings));
+    localStorage.setItem('yedowr.settings', JSON.stringify(settings));
   } catch {
     // Storage is blocked: settings last until the page closes.
   }
@@ -494,7 +494,7 @@ try {
   await Promise.all(['en', 'fa'].map(async (lang) => {
     const res = await fetch(`words.${lang}.json`);
     if (!res.ok) throw new Error(`words.${lang}.json: HTTP ${res.status}`);
-    decks[lang] = new Deck((await res.json()).categories, globalThis.localStorage, `nimeshab.seen.${lang}`);
+    decks[lang] = new Deck((await res.json()).categories, globalThis.localStorage, `yedowr.seen.${lang}`);
   }));
 } catch (err) {
   console.error(err);

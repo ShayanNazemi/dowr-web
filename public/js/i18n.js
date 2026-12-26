@@ -8,8 +8,11 @@ export const TEXT = {
   en: {
     dir: 'ltr',
     num: String,
-    title: 'Nimeshab',
-    subtitle: 'نیمه‌شب',
+    title: 'One more round!',
+    // The logo, in reading order: small, large, small.
+    logoTop: 'One',
+    logoMain: 'more',
+    logoEnd: 'round!',
     tagline: 'Get your partner to say it before your clock runs out.',
     loadError: "The word lists didn't load. Make sure the server is running, then refresh.",
     language: 'Language',
@@ -75,8 +78,10 @@ export const TEXT = {
   fa: {
     dir: 'rtl',
     num: fa,
-    title: 'نیمه‌شب',
-    subtitle: 'Nimeshab',
+    title: 'یه دور دیگه!',
+    logoTop: 'یه',
+    logoMain: 'دور',
+    logoEnd: 'دیگه!',
     tagline: 'پیش از آن‌که وقتتان تمام شود، کاری کنید یارتان کلمه را بگوید.',
     loadError: 'فهرست کلمه‌ها باز نشد. مطمئن شوید سرور روشن است و صفحه را دوباره باز کنید.',
     language: 'زبان',
@@ -141,7 +146,7 @@ export const TEXT = {
   },
 };
 
-export let t = TEXT.en;
+export let t = TEXT.fa;
 
 /** Switch language and refill every fixed text in the page. */
 export function setLanguage(lang) {
