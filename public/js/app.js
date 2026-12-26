@@ -3,6 +3,7 @@ import { Game, NEW_WORD_DELAY, tickInterval } from './engine.js';
 import { setLanguage, t } from './i18n.js';
 import * as sound from './sound.js';
 import { Table } from './table.js';
+import { stayUpdated } from './update.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -489,6 +490,9 @@ $('start-game').addEventListener('click', startGame);
 $('again').addEventListener('click', startGame);
 $('over-menu').addEventListener('click', () => show('menu'));
 document.addEventListener('click', sound.unlock, { capture: true });
+
+// Only from the main menu, so a game or half-typed names are never lost.
+stayUpdated(() => !$('menu').hidden);
 
 try {
   await Promise.all(['en', 'fa'].map(async (lang) => {
