@@ -1,4 +1,5 @@
-# یه دور دیگه! (Ye Dowr-e Dige!)
+# یه دور دیگه!
+# (Ye Dowr-e Dige!)
 
 Called "One more round!" in English. A pass-the-phone word game, in English and Farsi, for 4, 6, 8 or 10 players around a table.
 
@@ -16,3 +17,4 @@ Needs Node 20 or newer; nothing to install. Use another port with `PORT=8080 npm
 - `public/css/style.css`: colors are at the top. Team colors are `COLORS` in `app.js`, with their names in `i18n.js`.
 
 Fonts (Readex Pro, Vazirmatn) are under the SIL Open Font License; NoSleep.js and qrcode-generator are MIT. Licenses sit beside the files.
+(This repo is written by Claud Opus 5.6)
