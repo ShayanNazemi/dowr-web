@@ -58,6 +58,12 @@ export class Table {
     this.highlight(seat);
   }
 
+  /** One full turn, ending where it started. */
+  spin() {
+    this.turned += this.seats.length;
+    this.root.style.setProperty('--rot', `${(-this.turned * 360) / this.seats.length}deg`);
+  }
+
   /** How much of the ring stays lit, from 1 (full) to 0. */
   setRing(fraction) {
     this.left.style.strokeDashoffset = RING * (1 - fraction);

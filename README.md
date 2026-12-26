@@ -15,7 +15,7 @@ Inspired by the much-loved Iranian game Dowr ([dowr.ir](https://dowr.ir)). This 
 5. Only the team holding the phone loses time. When a team's clock reaches zero, it's out.
 6. The last team with time left wins.
 
-The game also stops for a break at the end of each round, and the ticking speeds up as the break gets closer. You choose the time per team, the round length and the team colors.
+The game also stops for a break at the end of each round, and the ticking speeds up as the break gets closer. You choose the time per team, the round length and the team colors, and you can shuffle the names to draw random teams.
 
 ## Run it on your computer
 

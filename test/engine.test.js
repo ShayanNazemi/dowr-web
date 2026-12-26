@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { Deck } from '../public/js/deck.js';
-import { Game, tickInterval } from '../public/js/engine.js';
+import { Game, shuffled, tickInterval } from '../public/js/engine.js';
 import { TEXT } from '../public/js/i18n.js';
 
 const make = (teamCount = 2, teamMs = 60_000, roundMs = 45_000) => {
@@ -108,6 +108,19 @@ test('team and round running out together: the team is out and a new round is re
   assert.equal(run(g, 30_000), 'out');
   assert.equal(g.round, 2);
   assert.equal(g.roundLeft, 30_000);
+});
+
+test('shuffling keeps every name and always changes the order', () => {
+  const names = ['a', 'b', 'c', 'd'];
+  const firsts = new Set();
+  for (let i = 0; i < 500; i++) {
+    const mixed = shuffled(names);
+    assert.notDeepEqual(mixed, names);
+    assert.deepEqual(mixed.toSorted(), names);
+    firsts.add(mixed[0]);
+  }
+  assert.equal(firsts.size, 4);
+  assert.deepEqual(names, ['a', 'b', 'c', 'd']);
 });
 
 test('ticks go from one every 2 seconds to two every second', () => {

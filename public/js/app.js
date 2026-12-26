@@ -1,5 +1,5 @@
 import { Deck } from './deck.js';
-import { Game, NEW_WORD_DELAY, tickInterval } from './engine.js';
+import { Game, NEW_WORD_DELAY, shuffled, tickInterval } from './engine.js';
 import { setLanguage, t } from './i18n.js';
 import * as sound from './sound.js';
 import { Table } from './table.js';
@@ -13,6 +13,7 @@ const PLAYER_COUNTS = [4, 6, 8, 10];
 const MAX_TEAMS = 5;
 const LOW_TIME = 15_000;
 const TAP_GUARD = 800; // ms a new word ignores taps, so a double tap can't score it
+const SWAP_AT = 250; // ms into the shuffle spin when the names change
 const PASS_CUE = 4000; // ms the "pass to" cue stays up
 
 const clock = (ms) => {
@@ -129,6 +130,7 @@ let naming = 0; // seat being named
 
 function openSeats() {
   naming = 0;
+  tables.seats.turned = 0;
   tables.seats.setSeats(
     Array.from({ length: settings.players }, (_, i) => ({ color: teamColor(seatTeam(i)).hex })),
     (i) => {
@@ -149,6 +151,7 @@ function renderSeats() {
     el.setAttribute('aria-label', `${t.seat(i + 1, teamColor(seatTeam(i)).name)}, ${playerName(i)}`);
   });
   tables.seats.highlight(naming);
+  $('shuffle').disabled = tables.seats.seats.filter((_, i) => seatName(i)).length < 2;
   $('seats-table').style.setProperty('--team', teamColor(seatTeam(naming)).hex);
   $('name-label').textContent = t.seat(naming + 1, teamColor(seatTeam(naming)).name);
   $('name').placeholder = t.player(naming + 1);
@@ -167,6 +170,16 @@ $('name-form').addEventListener('submit', (e) => {
   naming = (naming + 1) % settings.players;
   renderSeats();
   $('name').focus({ preventScroll: true });
+});
+
+// Seats keep their team color, so moving the names also mixes the teams.
+$('shuffle').addEventListener('click', () => {
+  const names = tables.seats.seats.map((_, i) => settings.names[seatTeam(i)][seatSide(i)]);
+  shuffled(names).forEach((name, i) => (settings.names[seatTeam(i)][seatSide(i)] = name));
+  save();
+  $('name').blur(); // puts the keyboard away, so the table is in view
+  tables.seats.spin();
+  setTimeout(renderSeats, SWAP_AT);
 });
 
 /* ---------- Keep the screen on ---------- */

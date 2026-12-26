@@ -11,6 +11,18 @@ export function tickInterval(progress) {
   return SLOW_TICK * (FAST_TICK / SLOW_TICK) ** p;
 }
 
+/** The same items in a random order, never the order they came in. */
+export function shuffled(items) {
+  const order = items.map((_, i) => i);
+  do {
+    for (let i = order.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [order[i], order[j]] = [order[j], order[i]];
+    }
+  } while (order.length > 1 && order.every((from, to) => from === to));
+  return order.map((i) => items[i]);
+}
+
 /**
  * Seats run clockwise. With T teams there are 2T seats, and team i holds seats
  * i and i + T, so partners always face each other and the phone always moves
