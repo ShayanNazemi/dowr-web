@@ -65,6 +65,7 @@
       "Fingers crossed", "What a shame", "Finders keepers", "Bless you", "Oh my goodness", "Keep the change",
       "Good luck", "Hold my drink", "Same old story", "Told you so", "Nice try", "Pinky promise",
       "Never mind", "Small world", "Not my problem", "Sweet dreams", "Deal with it", "After you"
-    ] }
+    ] },
+    { "name": "+18", "adult": true, "words": [] }
   ]
 }

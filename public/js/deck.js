@@ -1,5 +1,5 @@
 // Deals words at random and remembers them between games, so nothing repeats
-// until the whole list has been seen.
+// until every word in the chosen categories has been seen.
 
 export class Deck {
   constructor(categories, storage, key) {
@@ -14,12 +14,13 @@ export class Deck {
     }
   }
 
-  draw() {
-    let left = this.cards.filter((c) => !this.seen.has(c.text));
+  /** categories: a Set of the names to deal from. */
+  draw(categories) {
+    const cards = this.cards.filter((c) => categories.has(c.category));
+    let left = cards.filter((c) => !this.seen.has(c.text));
     if (!left.length) {
-      const last = this.last;
-      this.seen.clear();
-      left = this.cards.filter((c) => c !== last);
+      for (const c of cards) this.seen.delete(c.text);
+      left = cards.length > 1 ? cards.filter((c) => c !== this.last) : cards;
     }
     const card = left[Math.floor(Math.random() * left.length)];
     this.last = card;

@@ -47,6 +47,11 @@
           <div class="team-chips" id="team-chips" role="group" aria-label="انتخاب تیم" data-label="teamToColor"></div>
           <div class="palette" id="palette" role="group" aria-label="رنگ" data-label="color"></div>
         </div>
+        <button class="panel row" id="to-categories">
+          <span data-t="categories">دسته‌های کلمات</span>
+          <b id="category-count"></b>
+          <svg><use href="#i-next"/></svg>
+        </button>
         <div class="panel">
           <div class="stepper" data-setting="teamSec" data-step="30" data-min="60" data-max="600">
             <h3 data-t="teamTime">زمان هر تیم</h3>
@@ -66,6 +71,21 @@
       <footer><button class="btn primary" id="to-seats" data-t="chooseSeats">چیدن بازیکن‌ها</button></footer>
     </section>
 
+    <section id="categories" class="screen" hidden>
+      <header class="bar">
+        <button class="round-btn" id="categories-back" aria-label="برگشت به تنظیمات بازی" data-label="backToSettings"><svg><use href="#i-back"/></svg></button>
+        <h2 data-t="categories">دسته‌های کلمات</h2>
+      </header>
+      <p class="note" id="categories-note" role="status"></p>
+      <div class="scroll">
+        <div class="category-list" id="category-list"></div>
+      </div>
+      <footer class="controls">
+        <button class="btn side" id="all-categories"></button>
+        <button class="btn primary" id="categories-done" data-t="done">تأیید</button>
+      </footer>
+    </section>
+
     <section id="seats" class="screen" hidden>
       <header class="bar">
         <button class="round-btn" id="seats-back" aria-label="برگشت به تنظیمات بازی" data-label="backToSettings"><svg><use href="#i-back"/></svg></button>
@@ -82,7 +102,7 @@
         <p class="note" data-t="seatsNote">روی هر جا بزنید و اسم بنویسید. یارها روبه‌روی هم می‌نشینند و گوشی در جهت عقربه‌های ساعت می‌چرخد.</p>
       </div>
       <footer class="controls">
-        <button class="btn" id="shuffle" data-t="shuffle">تیم‌کشی</button>
+        <button class="btn side" id="shuffle" data-t="shuffle">تیم‌کشی</button>
         <button class="btn primary" id="start-game" data-t="startGame">شروع بازی</button>
       </footer>
     </section>
@@ -154,6 +174,7 @@
 
   <svg hidden>
     <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
     <symbol id="i-minus" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></symbol>
     <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>

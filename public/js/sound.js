@@ -4,19 +4,33 @@ let ctx;
 let noise;
 export let muted = false;
 
+function create() {
+  const AudioCtx = window.AudioContext ?? window.webkitAudioContext;
+  if (!AudioCtx) return;
+  // Lets Safari play even when the iPhone's ring switch is on silent.
+  if (navigator.audioSession) navigator.audioSession.type = 'playback';
+  ctx = new AudioCtx();
+  noise = ctx.createBuffer(1, ctx.sampleRate * 0.05, ctx.sampleRate);
+  const data = noise.getChannelData(0);
+  for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+}
+
 /** Call from a tap: phones only allow sound after one. */
 export function unlock() {
-  if (!ctx) {
-    const AudioCtx = window.AudioContext ?? window.webkitAudioContext;
-    if (!AudioCtx) return;
-    // Lets Safari play even when the iPhone's ring switch is on silent.
-    if (navigator.audioSession) navigator.audioSession.type = 'playback';
-    ctx = new AudioCtx();
-    noise = ctx.createBuffer(1, ctx.sampleRate * 0.05, ctx.sampleRate);
-    const data = noise.getChannelData(0);
-    for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
-  }
-  if (ctx.state !== 'running') ctx.resume();
+  if (!ctx) create();
+  if (ctx && ctx.state !== 'running') ctx.resume();
+}
+
+/**
+ * Start again with fresh audio. Also call from a tap. After an interruption (a
+ * locked screen, a call, another app) a phone can leave the old one silent
+ * while still reporting that it is running.
+ */
+export function restart() {
+  const old = ctx;
+  create();
+  unlock();
+  if (old) setTimeout(() => old.close(), 1500); // let its last sound finish
 }
 
 export function setMuted(value) {

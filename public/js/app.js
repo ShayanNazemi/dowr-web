@@ -29,6 +29,7 @@ const settings = {
   teamSec: 180,
   roundSec: 90,
   colors: [0, 1, 2, 3, 4], // index into COLORS for each team
+  categories: { en: {}, fa: {} }, // name: true or false, where the player changed it
   names: Array(MAX_TEAMS).fill(null).map(() => ['', '']), // [team][partner]
 };
 try {
@@ -111,6 +112,7 @@ function renderSetup() {
   }
   $('total').textContent =
     t.total(teamCount(), clock(settings.teamSec * 1000), clock(teamCount() * settings.teamSec * 1000));
+  $('category-count').textContent = t.chosen(chosenCategories().size, categories[settings.lang].length);
 }
 
 for (const row of document.querySelectorAll('.stepper')) {
@@ -123,6 +125,54 @@ for (const row of document.querySelectorAll('.stepper')) {
     renderSetup();
   });
 }
+
+/* ---------- Categories ---------- */
+
+const categories = {}; // per language, from the word files, without empty ones
+
+// Everything is on until switched off, except adult categories.
+const isChosen = ({ name, adult }) => settings.categories[settings.lang][name] ?? !adult;
+const chosenCategories = () => new Set(categories[settings.lang].filter(isChosen).map((c) => c.name));
+// Keeps the plus sign in front of the number in Farsi too.
+const categoryLabel = (name) => (name.startsWith('+') ? `\u2066${name}\u2069` : name);
+
+function choose(category, on) {
+  settings.categories[settings.lang][category.name] = on;
+}
+
+function renderCategories() {
+  const list = categories[settings.lang];
+  const none = !list.some(isChosen);
+  $('category-list').replaceChildren(...list.map((category) => {
+    const button = document.createElement('button');
+    const count = document.createElement('small');
+    count.textContent = t.num(category.words.length);
+    button.append(categoryLabel(category.name), count);
+    button.classList.toggle('adult', !!category.adult);
+    button.setAttribute('aria-pressed', isChosen(category));
+    button.addEventListener('click', () => {
+      choose(category, !isChosen(category));
+      const at = list.indexOf(category);
+      renderCategories();
+      $('category-list').children[at].focus({ preventScroll: true });
+    });
+    return button;
+  }));
+  $('categories-note').textContent = none ? t.pickOne : t.categoriesNote;
+  $('categories-done').disabled = none;
+  $('categories-back').disabled = none;
+  $('all-categories').textContent = allChosen() ? t.clearAll : t.selectAll;
+  if (!none) save(); // so a game can never be left without words
+}
+
+// "All" leaves adult categories alone: those are only ever switched on by hand.
+const allChosen = () => categories[settings.lang].every((c) => c.adult || isChosen(c));
+
+$('all-categories').addEventListener('click', () => {
+  const on = !allChosen();
+  for (const c of categories[settings.lang]) if (!on || !c.adult) choose(c, on);
+  renderCategories();
+});
 
 /* ---------- Seating ---------- */
 
@@ -193,6 +243,8 @@ if (noSleep.noSleepVideo) {
   document.body.prepend(noSleep.noSleepVideo);
 }
 const keepAwake = (on) => {
+  const lock = noSleep._wakeLock;
+  if (on && lock && !lock.released) return; // a second lock would never be released
   if (on) Promise.resolve(noSleep.enable()).catch(() => {});
   else noSleep.disable();
 };
@@ -217,7 +269,7 @@ function startGame() {
     })),
     teamMs: settings.teamSec * 1000,
     roundMs: settings.roundSec * 1000,
-    drawWord: () => decks[settings.lang].draw(),
+    drawWord: () => decks[settings.lang].draw(chosenCategories()),
   });
 
   clockEls = game.teams.map((team) => {
@@ -291,7 +343,7 @@ function showBreak() {
 }
 
 function showWord() {
-  $('category').textContent = game.word.category;
+  $('category').textContent = categoryLabel(game.word.category);
   $('phrase').textContent = game.word.text;
   fit($('phrase'));
   shownAt = performance.now();
@@ -319,6 +371,7 @@ function renderCue() {
 function play() {
   if (game.phase !== 'break') return;
   game.begin();
+  sound.restart();
   keepAwake(true); // every time, because switching apps stops it
   show('game');
   tables.game.setSeats(seatDots());
@@ -500,6 +553,16 @@ $('to-setup').addEventListener('click', () => {
   show('setup');
 });
 $('setup-back').addEventListener('click', () => show('menu'));
+$('to-categories').addEventListener('click', () => {
+  renderCategories();
+  show('categories');
+});
+for (const id of ['categories-back', 'categories-done']) {
+  $(id).addEventListener('click', () => {
+    renderSetup();
+    show('setup');
+  });
+}
 $('to-seats').addEventListener('click', openSeats);
 $('seats-back').addEventListener('click', () => show('setup'));
 $('start-game').addEventListener('click', startGame);
@@ -514,7 +577,8 @@ try {
   await Promise.all(['en', 'fa'].map(async (lang) => {
     const res = await fetch(`words.${lang}.json`);
     if (!res.ok) throw new Error(`words.${lang}.json: HTTP ${res.status}`);
-    decks[lang] = new Deck((await res.json()).categories, globalThis.localStorage, `yedowr.seen.${lang}`);
+    categories[lang] = (await res.json()).categories.filter((c) => c.words.length);
+    decks[lang] = new Deck(categories[lang], globalThis.localStorage, `yedowr.seen.${lang}`);
   }));
 } catch (err) {
   console.error(err);

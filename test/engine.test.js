@@ -134,12 +134,21 @@ test('the deck never repeats until every word is used, even across games', () =>
   const store = new Map();
   const storage = { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, v) };
   const cats = [{ name: 'x', words: ['a', 'b', 'c', 'd'] }];
+  const x = new Set(['x']);
   const first = new Deck(cats, storage, 'k');
-  const drawn = [first.draw().text, first.draw().text];
+  const drawn = [first.draw(x).text, first.draw(x).text];
   const second = new Deck(cats, storage, 'k');
-  drawn.push(second.draw().text, second.draw().text);
+  drawn.push(second.draw(x).text, second.draw(x).text);
   assert.deepEqual(drawn.sort(), ['a', 'b', 'c', 'd']);
-  assert.ok(second.draw());
+  assert.ok(second.draw(x));
+});
+
+test('the deck deals only from the chosen categories, and refills only those', () => {
+  const deck = new Deck([{ name: 'x', words: ['a', 'b'] }, { name: 'y', words: ['c'] }], null, 'k');
+  assert.equal(deck.draw(new Set(['y'])).text, 'c');
+  for (let i = 0; i < 20; i++) assert.equal(deck.draw(new Set(['x'])).category, 'x');
+  assert.ok(deck.seen.has('c'));
+  assert.equal(deck.draw(new Set(['y'])).text, 'c', 'a one-word category can repeat');
 });
 
 for (const lang of ['en', 'fa']) {
