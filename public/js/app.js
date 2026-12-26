@@ -270,6 +270,7 @@ function startGame() {
     teamMs: settings.teamSec * 1000,
     roundMs: settings.roundSec * 1000,
     drawWord: () => decks[settings.lang].draw(chosenCategories()),
+    firstSeat: Math.floor(Math.random() * settings.players),
   });
 
   clockEls = game.teams.map((team) => {
@@ -430,6 +431,31 @@ function renderClocks() {
   $('new-word').lastElementChild.textContent = wait > 0 ? t.newWordIn(Math.ceil(wait / 1000)) : t.newWord;
 }
 
+const element = (tag, ...children) => {
+  const el = document.createElement(tag);
+  el.append(...children);
+  return el;
+};
+
+/** One team's result, which opens to show its words by category. */
+function standingRow({ hex, players, score, skipped, byCategory }) {
+  const summary = element('summary', element('span', t.pair(...players)), element('b', t.words(score)));
+  summary.insertAdjacentHTML('beforeend', '<svg aria-hidden="true"><use href="#i-down"/></svg>');
+  const details = element('details', summary);
+  if (byCategory.size) {
+    const most = [...byCategory].sort((a, b) => b[1] - a[1]);
+    details.append(element('ul', ...most.map(([name, n]) => element('li', categoryLabel(name), ' ', element('b', t.num(n))))));
+  }
+  details.append(element('p', t.skipped(skipped)));
+  details.name = 'standings'; // opening one closes the others
+  details.addEventListener('toggle', () => {
+    if (details.open) details.scrollIntoView({ block: 'nearest' });
+  });
+  const row = element('li', details);
+  row.style.setProperty('--team', hex);
+  return row;
+}
+
 function showWinner() {
   running = false;
   sound.win();
@@ -438,17 +464,8 @@ function showWinner() {
   $('over').style.setProperty('--team', team.hex);
   $('win-team').textContent = team.name;
   $('win-names').textContent = t.pair(...team.players);
-  $('standings').replaceChildren(...game.standings.map((i) => {
-    const { hex, players, score: words } = game.teams[i];
-    const li = document.createElement('li');
-    const names = document.createElement('span');
-    const score = document.createElement('b');
-    li.style.setProperty('--team', hex);
-    names.textContent = t.pair(...players);
-    score.textContent = t.words(words);
-    li.append(names, score);
-    return li;
-  }));
+  $('win-time').textContent = t.timeLeft(clock(team.left));
+  $('standings').replaceChildren(...game.standings.map((i) => standingRow(game.teams[i])));
   show('over');
   fit($('win-team'), 56);
   tables.over.setSeats(seatDots());

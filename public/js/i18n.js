@@ -83,6 +83,8 @@ export const TEXT = {
     startRound: (n) => `Start round ${n}`,
     teamOut: (color) => `${color} is out`,
     timeUp: (a, b) => `Time's up for ${iso(a)} and ${iso(b)}`,
+    timeLeft: (time) => `Won with ${time} left on the clock`,
+    skipped: (n) => `Skipped words: ${n}`,
     words: (n) => (n === 1 ? '1 word' : `${n} words`),
   },
   fa: {
@@ -162,6 +164,8 @@ export const TEXT = {
     startRound: (n) => `شروع دور ${fa(n)}`,
     teamOut: (color) => `تیم ${color} حذف شد`,
     timeUp: (a, b) => `وقت ${iso(a)} و ${iso(b)} تمام شد`,
+    timeLeft: (time) => `با ${time} وقت باقی‌مانده برنده شدند`,
+    skipped: (n) => `کلمه‌های ردشده: ${fa(n)}`,
     words: (n) => `${fa(n)} کلمه`,
   },
 };

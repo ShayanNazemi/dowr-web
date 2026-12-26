@@ -32,20 +32,27 @@ export function shuffled(items) {
  * is out) | 'playing' | 'over'
  */
 export class Game {
-  constructor({ teams, teamMs, roundMs, drawWord }) {
-    this.teams = teams.map((t) => ({ ...t, left: teamMs, out: false, score: 0 }));
+  constructor({ teams, teamMs, roundMs, drawWord, firstSeat = 0 }) {
+    this.teams = teams.map((t) => ({
+      ...t,
+      left: teamMs,
+      out: false,
+      score: 0,
+      skipped: 0,
+      byCategory: new Map(), // category name: words guessed
+    }));
     this.teamMs = teamMs;
     this.roundMs = roundMs;
     this.drawWord = drawWord;
     this.round = 1;
     this.roundLeft = roundMs;
-    this.seat = 0;
+    this.seat = firstSeat;
     this.word = null;
     this.wordAge = 0;
     this.eliminated = []; // team indexes, first out first
     this.phase = 'break';
     // Why play is stopped. reason: 'start' | 'round' | 'out' (then team is who lost).
-    this.stop = { reason: 'start', from: 0 };
+    this.stop = { reason: 'start', from: firstSeat };
   }
 
   get seatCount() {
@@ -95,13 +102,16 @@ export class Game {
   /** The partner said it: the next team's word and clock start at once. */
   correct() {
     if (this.phase !== 'playing') return;
-    this.team.score += 1;
+    const { team, word } = this;
+    team.score += 1;
+    team.byCategory.set(word.category, (team.byCategory.get(word.category) ?? 0) + 1);
     this.#nextSeat();
     this.#deal();
   }
 
   newWord() {
     if (this.phase !== 'playing' || this.newWordIn > 0) return false;
+    this.team.skipped += 1;
     this.#deal();
     return true;
   }

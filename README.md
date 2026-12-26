@@ -13,7 +13,9 @@ Inspired by the much-loved Iranian game Dowr ([dowr.ir](https://dowr.ir)). This 
 3. When they say it, tap the screen and pass the phone. The next team's word and clock start right away.
 4. Stuck? You can switch to a new word after 10 seconds.
 5. Only the team holding the phone loses time. When a team's clock reaches zero, it's out.
-6. The last team with time left wins.
+6. The last team with time left wins. The results show each team's words by category, and how many it skipped.
+
+A random team starts each game.
 
 The game also stops for a break at the end of each round, and the ticking speeds up as the break gets closer. You choose the time per team, the round length and the team colors, and you can shuffle the names to draw random teams.
 

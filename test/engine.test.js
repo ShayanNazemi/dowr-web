@@ -124,6 +124,22 @@ test('shuffling keeps every name and always changes the order', () => {
   assert.deepEqual(names, ['a', 'b', 'c', 'd']);
 });
 
+test('counts guessed words by category and skipped words, per team', () => {
+  const words = [['a', 'x'], ['b', 'y'], ['c', 'x'], ['d', 'x'], ['e', 'y']].map(([text, category]) => ({ text, category }));
+  const g = new Game({ teams: [{ players: ['1', '2'] }, { players: ['3', '4'] }], teamMs: 60_000, roundMs: 45_000, drawWord: () => words.shift(), firstSeat: 3 });
+  assert.equal(g.teamOf(g.seat), 1, 'starts where told');
+  g.begin();
+  g.correct(); // team 1: a
+  assert.equal(g.seat, 0, 'and carries on round the table');
+  run(g, 10_000);
+  g.newWord(); // team 0 skips b
+  g.correct(); // team 0: c
+  g.correct(); // team 1: d
+  assert.deepEqual([...g.teams[1].byCategory], [['x', 2]]);
+  assert.deepEqual([...g.teams[0].byCategory], [['x', 1]]);
+  assert.deepEqual(g.teams.map((team) => [team.score, team.skipped]), [[1, 1], [2, 0]]);
+});
+
 test('ticks go from one every 2 seconds to two every second', () => {
   assert.equal(tickInterval(0), 2000);
   assert.equal(tickInterval(1), 500);
