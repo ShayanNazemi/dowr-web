@@ -129,14 +129,17 @@ test('the deck never repeats until every word is used, even across games', () =>
 });
 
 for (const lang of ['en', 'fa']) {
-  test(`words.${lang}.json: at least 200 unique phrases, three words at most`, () => {
+  test(`words.${lang}.json: unique phrases, three words at most`, () => {
     const { categories } = JSON.parse(readFileSync(new URL(`../public/words.${lang}.json`, import.meta.url)));
     const words = categories.flatMap((c) => c.words);
-    assert.ok(words.length >= 200, `only ${words.length}`);
+    const least = { en: 200, fa: 764 }[lang];
+    assert.ok(words.length >= least, `only ${words.length}`);
     const seen = new Set();
     for (const w of words) {
-      assert.ok(!seen.has(w.toLowerCase()), `duplicate: ${w}`);
-      seen.add(w.toLowerCase());
+      // Ignore spaces and half-spaces, so two spellings of one phrase count as a repeat.
+      const key = w.toLowerCase().replace(/[\s\u200c]/g, '');
+      assert.ok(!seen.has(key), `duplicate: ${w}`);
+      seen.add(key);
       assert.ok(w.split(' ').length <= 3, `too long: ${w}`);
       // Arabic yeh and kaf look almost right but are the wrong letters in Persian.
       if (lang === 'fa') assert.match(w, /^(?!.*[يك])[\u0600-\u06ff\u200c ]+$/);

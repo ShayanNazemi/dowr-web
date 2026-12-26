@@ -5,6 +5,8 @@ A pass-the-phone word game, in English and Farsi, for 4, 6, 8 or 10 players arou
     npm start        # then scan the QR code with your phone
     npm test         # rules and word list checks
 
+Play online at https://shayannazemi.github.io/dowr-web/. Every push to `master` runs the tests, then publishes `public` there.
+
 Needs Node 20 or newer; nothing to install. Use another port with `PORT=8080 npm start`.
 
 - `public/words.en.json`, `public/words.fa.json`: the English and Farsi phrases. Add to a category or make a new one, then refresh.
