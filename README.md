@@ -1,20 +1,52 @@
-# یه دور دیگه!
-# (Ye Dowr-e Dige!)
+# یه دور دیگه! (Ye Dowr-e Dige!)
 
-Called "One more round!" in English. A pass-the-phone word game, in English and Farsi, for 4, 6, 8 or 10 players around a table.
+**One more round!** is a pass-the-phone word game for 4, 6, 8 or 10 players around a table, in Farsi and English.
+
+**[Play it now](https://shayannazemi.github.io/dowr-web/)** on any phone. There's nothing to install.
+
+Inspired by the much-loved Iranian game Dowr ([dowr.ir](https://dowr.ir)). This is an independent fan project with its own name, design and word lists, and it isn't affiliated with the original.
+
+## How to play
+
+1. Split into teams of two. Partners sit face to face.
+2. A word appears. Explain it to your partner without saying it.
+3. When they say it, tap the screen and pass the phone. The next team's word and clock start right away.
+4. Stuck? You can switch to a new word after 10 seconds.
+5. Only the team holding the phone loses time. When a team's clock reaches zero, it's out.
+6. The last team with time left wins.
+
+The game also stops for a break at the end of each round, and the ticking speeds up as the break gets closer. You choose the time per team, the round length and the team colors.
+
+## Run it on your computer
+
+You need Node 20 or newer. There are no packages to install.
 
     npm start        # then scan the QR code with your phone
-    npm test         # rules and word list checks
+    npm test         # checks the rules and the word lists
 
-Play online at https://shayannazemi.github.io/dowr-web/. Every push to `master` runs the tests, then publishes `public` there.
+Your phone must be on the same Wi-Fi. To use another port, run `PORT=8080 npm start`.
 
-Needs Node 20 or newer; nothing to install. Use another port with `PORT=8080 npm start`.
+## Add your own words
 
-- `public/words.en.json`, `public/words.fa.json`: the English and Farsi phrases. Add to a category or make a new one, then refresh.
-- `public/js/i18n.js`: every text in the app, in both languages.
-- `public/js/engine.js`: the rules (turns, clocks, rounds, eliminations), with no interface code.
-- `public/js/app.js`: screens and controls. `table.js` draws the circle, `sound.js` makes the sounds.
-- `public/css/style.css`: colors are at the top. Team colors are `COLORS` in `app.js`, with their names in `i18n.js`.
+Edit `public/words.fa.json` (782 phrases) or `public/words.en.json` (264 phrases), then refresh the page. You can add to a category or create a new one. Keep phrases to three words or fewer, with no repeats; `npm test` checks both.
 
-Fonts (Readex Pro, Vazirmatn) are under the SIL Open Font License; NoSleep.js and qrcode-generator are MIT. Licenses sit beside the files.
-(This repo is written by Claud Opus 5.6)
+## Find your way around
+
+| File | What it does |
+|---|---|
+| `public/js/engine.js` | The rules: turns, clocks, rounds and eliminations |
+| `public/js/app.js` | Screens and controls, and the team colors (`COLORS`) |
+| `public/js/i18n.js` | Every text in the app, in both languages |
+| `public/js/table.js` | The circle and its seats |
+| `public/js/sound.js` | The ticking and other sounds |
+| `public/js/update.js` | Loads the newest version when the game opens |
+| `public/css/style.css` | The design, with the main colors at the top |
+| `server.js` | The local server and its QR code |
+
+Every push to `master` runs the tests, then publishes `public` to GitHub Pages.
+
+## Credits
+
+- Code written by Claude Opus 5.6.
+- Fonts: Readex Pro and Vazirmatn, under the SIL Open Font License.
+- Libraries: NoSleep.js and qrcode-generator, under the MIT License.
